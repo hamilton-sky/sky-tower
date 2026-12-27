@@ -9,8 +9,9 @@ runs workflow nodes on two new engines, `claude-acp` and `codex-acp`. Today's `c
 terminal tabs and the terminal Chief stay as they are.
 
 shammai asked on 2026-12-24 and 2026-12-27 whether Sky Tower can use ACP for Claude and Codex, asked on 2026-12-28 for
-the whole system: you chat only with the Chief, the Chief spawns agents or runs workflows of subagents, those agents
-work through the blackboard, and the outcome lands on the board. Design and phases:
+the whole system: one always-open Chief chat that runs headless workflows (controllable at any point) and spawns and
+controls interactive agents, like Claude Code agent teams or Kiro Crew; every agent works through the blackboard and
+its outcome lands on the board. Design and phases:
 https://claude.ai/artifact/73et18YDfyraLP2oqKmXDy. Screens: https://claude.ai/artifact/E7iFNPXxnH59zN5UsLUAXA. The blackboard rule (shammai, 2026-12-28): each agent does its job and posts
 its outcome on the board, agents never address each other, and only the orchestrator talks to agents. The board
 notifies the orchestrator, which wakes or spawns the agent that picks the outcome up. The orchestrator is the automatic
