@@ -5,7 +5,7 @@
 Sky Tower gets ACP as **two new engines**, `claude-acp` and `codex-acp`, next to today's `claude` and `codex`, and not
 as a new spawn host. A small command, `tower-acp`, is the ACP client. It starts the agent, sends the prompt, answers
 its permission requests, and prints one result line that the server already knows how to read. Studio, `tower-pty-host`,
-the spawn gate, retries, billing and the run token stay as they are. The Chief stays in its terminal.
+the spawn gate, retries, billing and the run token stay as they are. The Chief moves to ACP too, as a chat in Studio, in a second part after the engines work (see "Part two: the Chief and chat sessions").
 
 shammai asked on 2026-12-24 and 2026-12-27 whether Sky Tower can use ACP for Claude and Codex, and asked on 2026-12-28
 for a plan built with Skywrights and Stepper instead of feature-flow. Nothing in this plan is approved until this pull
@@ -93,8 +93,7 @@ exist.
 
 ## Not included
 
-- **The Chief.** It is a tab a person types into, with its own prompt hook and hook secret. Moving it to ACP needs a Sky
-  Tower chat screen. Later, if wanted.
+- **The Chief and chat sessions in this part.** They are part two, below, with its own pull requests after Done-when 8.
 - **Asking a person about a permission.** Headless runs have no human in the loop, so `tower-acp` decides by policy. Sending
   a risky request to the board as a decision is a later plan.
 - **Gemini (agy).** It has no ACP mode yet (antigravity-cli issue 31).
@@ -124,6 +123,23 @@ support.claude.com article 15036540, read 2026-12-28: signed in with a Claude pl
 on the subscription limits, the same as today. The monthly API credits apply only with an API key from a linked Console
 organization. Codex keeps its ChatGPT sign-in.
 
+## Part two: the Chief and chat sessions
+
+shammai asked on 2026-12-28 for the Chief to use ACP too, and for a session that opens on Claude or Codex either as a
+normal chat or as the Chief. Mockups: https://claude.ai/artifact/E7iFNPXxnH59zN5UsLUAXA (new session dialog, the Chief as a
+chat, a headless run).
+
+- A **New session** dialog picks the engine (Claude or Codex) and the kind: **Chat** (a normal conversation in the
+  project) or **Chief** (chief token, Status, Planner or Operator, autopilot and budget from the existing picker).
+- The session opens in Studio's chat panel. Studio's main process is the ACP client (TypeScript SDK), because a person is
+  in the loop and the chat lives there. Tool calls show as cards, and each permission request is a card with Allow once,
+  Always and Deny, so no terminal trust screen or bypass dialog can stall it.
+- Sky Tower sends every prompt itself, so it records the person's prompts directly. For an ACP Chief, the
+  `chief_prompt` hook and the hook secret that exist only to see those prompts are no longer needed. The terminal Chief
+  keeps them, and stays as "Open in terminal instead".
+- Part two gets its own Skywrights plan, written after part one's spike, because the chat screen and the hook-secret
+  change need their own "Done when" lines and a security read.
+
 ## Order of work
 
 1. `skywrights init` in this repo, its own small pull request, so the Skywrights check runs on everything after it.
@@ -131,6 +147,7 @@ organization. Codex keeps its ChatGPT sign-in.
 3. Done-when 1 to 5: `tower-acp`, policy, parser, run token, kill.
 4. Done-when 6 and 7: register the engines, pickers, docs.
 5. Done-when 8: the Stepper acceptance run.
+6. Part two's plan, then its build.
 
 Each step is its own pull request on top of the one before, built by a Sonnet 5.6 builder and checked by
 `skywrights check` and a fresh reviewer, at most two review rounds.
